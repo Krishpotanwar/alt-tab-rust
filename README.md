@@ -7,7 +7,7 @@ Official **GPL-3.0** fork and complete **pure-Rust** rewrite of [`lwouis/alt-tab
 - **Pure Rust + Direct Apple Frameworks (`objc2`)**: No Swift/Xcode project runtime, no CocoaPods, no proprietary binary frameworks (`Sparkle` / `AppCenter` removed). Uses direct Cocoa/AppKit (`NSWindow`, `NSPanel`, `NSStatusItem`, `NSSearchField`), QuartzCore (`CALayer`), ScreenCaptureKit / `CGWindowListCreateImage` / Private SkyLight CGS SPI, Accessibility (`AXUIElement`), Carbon hotkeys, CGEventTap keyboard/mouse hooks, and `MultitouchSupport` trackpad gestures.
 - **100% of Features Unlocked**: Every pro/power feature (up to 8 independent keyboard shortcut slots + gesture slot, live fuzzy/grapheme search mode with highlights, full-resolution window Preview panel, Liquid Glass on macOS 26+ & frosted HUD styles, per-app exception rules, hovered traffic-light actions, URL drag-and-drop onto tiles, CLI IPC server, 22 localizations + RTL) is enabled out of the box with zero license checks or telemetry.
 - **Safe Coexistence with Upstream AltTab**: Uses distinct bundle identifier `io.github.krishpotanwar.alttab-rust` (`AltTab Rust.app`) so you can run it alongside `com.lwouis.alt-tab-macos` without collisions, and includes a one-click **Import settings from AltTab (Swift)** button in **Settings → General**.
-- **Continuous Upstream Sync**: Keeps an unmodified `master` mirror of `lwouis/alt-tab-macos` alongside `.upstream-sync-commit`, [`scripts/sync-upstream.sh`](scripts/sync-upstream.sh), and automated GitHub Actions tracking (`.github/workflows/sync-upstream.yml`).
+- **Continuous Upstream Sync**: Tracks `lwouis/alt-tab-macos` (`upstream/master`) alongside `.upstream-sync-commit`, [`scripts/sync-upstream.sh`](scripts/sync-upstream.sh), and automated GitHub Actions tracking (`.github/workflows/sync-upstream.yml`).
 
 ## Workspace Layout
 
@@ -41,7 +41,7 @@ cargo run -p xtask -- bundle --release --universal
 
 ## Upstream Sync
 
-See [`UPSTREAM_SYNC.md`](UPSTREAM_SYNC.md) and run `./scripts/sync-upstream.sh` to fast-forward `master` against `lwouis/alt-tab-macos` and review new commits since `.upstream-sync-commit`.
+See [`UPSTREAM_SYNC.md`](UPSTREAM_SYNC.md) and run `./scripts/sync-upstream.sh` to fetch `lwouis/alt-tab-macos` (`upstream/master`) and review new commits since `.upstream-sync-commit`.
 
 ## License & Attribution
 

@@ -4,13 +4,13 @@
 
 ## Branch Topology
 
-- `master`: Clean fast-forward mirror of `lwouis/alt-tab-macos`'s `master` branch (never receives Rust rewrite commits directly).
-- `main`: Active Rust rewrite branch (`Cargo.toml`, `crates/*`, `xtask/`, `resources/`).
+- `main`: Sole repository branch holding the active Rust rewrite (`Cargo.toml`, `crates/*`, `xtask/`, `resources/`).
+- `upstream/master`: Remote tracking ref pointing to `lwouis/alt-tab-macos`'s `master` branch (fetched on demand, never stored as a branch on `origin`).
 - `.upstream-sync-commit`: Tracks the exact upstream commit SHA whose features, `*Specs.md` rules, and macOS fixes have been ported into Rust.
 
 ## Automated Weekly Tracking
 
-`.github/workflows/sync-upstream.yml` runs every Monday (and on manual `workflow_dispatch`), fast-forwards `origin/master` to `lwouis/alt-tab-macos/master`, and opens or updates an `upstream-sync` GitHub Issue whenever upstream moves past `.upstream-sync-commit`.
+`.github/workflows/sync-upstream.yml` runs every Monday (and on manual `workflow_dispatch`), fetches `lwouis/alt-tab-macos` (`upstream/master`), and opens or updates an `upstream-sync` GitHub Issue whenever upstream moves past `.upstream-sync-commit`.
 
 ## Local Sync & Porting
 
@@ -20,7 +20,7 @@ Run:
 ./scripts/sync-upstream.sh
 ```
 
-This fetches `upstream/master`, fast-forwards the local `master` mirror, and lists every commit and changed file (`src/`, `resources/`, `Info.plist`, `alt_tab_macos.entitlements`) since `.upstream-sync-commit`.
+This fetches `upstream/master` and lists every commit and changed file (`src/`, `resources/`, `Info.plist`, `alt_tab_macos.entitlements`) since `.upstream-sync-commit`.
 
 Inspect upstream changes and port them to the matching Rust crate:
 

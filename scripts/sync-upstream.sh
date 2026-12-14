@@ -1,25 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Sync the upstream `lwouis/alt-tab-macos` mirror branch (`master`) and display
+# Fetch upstream `lwouis/alt-tab-macos` (`upstream/master`) and display
 # every Swift/Spec/resource commit landed since the last tracked upstream sync.
 
 UPSTREAM_REMOTE="${UPSTREAM_REMOTE:-upstream}"
 UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-master}"
 SYNC_MARKER=".upstream-sync-commit"
 
-git fetch "$UPSTREAM_REMOTE" --tags
-
-if git show-ref --verify --quiet "refs/heads/$UPSTREAM_BRANCH"; then
-    CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
-    if [[ "$CURRENT_BRANCH" == "$UPSTREAM_BRANCH" ]]; then
-        git merge --ff-only "$UPSTREAM_REMOTE/$UPSTREAM_BRANCH"
-    else
-        git fetch "$UPSTREAM_REMOTE" "$UPSTREAM_BRANCH:$UPSTREAM_BRANCH"
-    fi
-else
-    git branch "$UPSTREAM_BRANCH" "$UPSTREAM_REMOTE/$UPSTREAM_BRANCH"
+if ! git remote get-url "$UPSTREAM_REMOTE" >/dev/null 2>&1; then
+    git remote add "$UPSTREAM_REMOTE" https://github.com/lwouis/alt-tab-macos.git
 fi
+
+git fetch "$UPSTREAM_REMOTE" "$UPSTREAM_BRANCH" --tags
 
 LATEST_UPSTREAM=$(git rev-parse "$UPSTREAM_REMOTE/$UPSTREAM_BRANCH")
 if [[ -f "$SYNC_MARKER" ]]; then
