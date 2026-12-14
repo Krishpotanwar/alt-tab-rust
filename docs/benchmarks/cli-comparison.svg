@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="334" viewBox="0 0 864 334" role="img" aria-labelledby="title desc">
+  <title id="title">AltTab command-line timing and memory</title>
+  <desc id="desc">Median measurements for the list command when its background app is closed. Relative to Swift, Rust used 44.1% of wall time, 64.6% of peak memory footprint, and 67.6% of peak resident set size.</desc>
+  <rect x="1" y="1" width="862" height="332" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="28" y="38" fill="#0f172a" font-size="20" font-weight="650">Command-line performance</text>
+    <text x="28" y="62" fill="#475569" font-size="13">Median of 101 runs per app · Shorter bars indicate lower values</text>
+
+    <rect x="28" y="83" width="11" height="11" rx="2" fill="#516581"/>
+    <text x="47" y="93" fill="#334155" font-size="13">Official Swift</text>
+    <rect x="154" y="83" width="11" height="11" rx="2" fill="#166e66"/>
+    <text x="173" y="93" fill="#334155" font-size="13">Rust</text>
+
+    <g stroke="#d8e1eb" stroke-width="1">
+      <path d="M247 115v168M365 115v168M483 115v168M601 115v168M719 115v168"/>
+    </g>
+
+    <g fill="#0f172a" font-size="14" font-weight="600">
+      <text x="28" y="143">CLI wall time</text>
+      <text x="28" y="200">Peak CLI memory footprint</text>
+      <text x="28" y="257">Peak CLI resident memory</text>
+    </g>
+
+    <g fill="#516581">
+      <rect x="247" y="117" width="472" height="19" rx="3"/>
+      <rect x="247" y="174" width="472" height="19" rx="3"/>
+      <rect x="247" y="231" width="472" height="19" rx="3"/>
+    </g>
+    <g fill="#166e66">
+      <rect x="247" y="140" width="208.31" height="19" rx="3"/>
+      <rect x="247" y="197" width="304.96" height="19" rx="3"/>
+      <rect x="247" y="254" width="318.95" height="19" rx="3"/>
+    </g>
+
+    <g fill="#0f172a" font-size="13">
+      <text x="731" y="131">10.04 ms</text>
+      <text x="467" y="154">4.43 ms</text>
+      <text x="731" y="188">2.78 MiB</text>
+      <text x="564" y="211">1.80 MiB</text>
+      <text x="731" y="245">12.05 MiB</text>
+      <text x="578" y="268">8.14 MiB</text>
+    </g>
+    <g fill="#475569" font-size="12" text-anchor="middle">
+      <text x="247" y="303">0%</text>
+      <text x="365" y="303">25%</text>
+      <text x="483" y="303">50%</text>
+      <text x="601" y="303">75%</text>
+      <text x="719" y="303">100% of Swift</text>
+    </g>
+  </g>
+</svg>
