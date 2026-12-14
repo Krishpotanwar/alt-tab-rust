@@ -848,6 +848,15 @@ impl PreferencesState {
         }
     }
 
+    /// Parses boolean preference strings across `"true"/"false"` and NSNumber `"1"/"0"`.
+    pub fn parse_bool_flexible(s: &str) -> Option<bool> {
+        match s.trim().to_ascii_lowercase().as_str() {
+            "true" | "1" | "yes" => Some(true),
+            "false" | "0" | "no" => Some(false),
+            _ => None,
+        }
+    }
+
     /// Import upstream `AltTab` string-encoded defaults dictionary (JSON or UserDefaults dump).
     pub fn apply_upstream_string_map(&mut self, map: &HashMap<String, String>) {
         if let Some(v) = map.get("shortcutCount").and_then(|s| s.parse::<usize>().ok()) {
@@ -860,13 +869,13 @@ impl PreferencesState {
         {
             self.next_window_gesture = v;
         }
-        if let Some(v) = map.get("arrowKeysEnabled").and_then(|s| s.parse::<bool>().ok()) {
+        if let Some(v) = map.get("arrowKeysEnabled").and_then(|s| Self::parse_bool_flexible(s)) {
             self.arrow_keys_enabled = v;
         }
-        if let Some(v) = map.get("vimKeysEnabled").and_then(|s| s.parse::<bool>().ok()) {
+        if let Some(v) = map.get("vimKeysEnabled").and_then(|s| Self::parse_bool_flexible(s)) {
             self.vim_keys_enabled = v;
         }
-        if let Some(v) = map.get("mouseHoverEnabled").and_then(|s| s.parse::<bool>().ok()) {
+        if let Some(v) = map.get("mouseHoverEnabled").and_then(|s| Self::parse_bool_flexible(s)) {
             self.mouse_hover_enabled = v;
         }
         if let Some(v) = map
@@ -875,6 +884,18 @@ impl PreferencesState {
             .and_then(CursorFollowFocus::from_index)
         {
             self.cursor_follow_focus = v;
+        }
+        if let Some(v) = map
+            .get("trackpadHapticFeedbackEnabled")
+            .and_then(|s| Self::parse_bool_flexible(s))
+        {
+            self.trackpad_haptic_feedback_enabled = v;
+        }
+        if let Some(v) = map.get("hideColoredCircles").and_then(|s| Self::parse_bool_flexible(s)) {
+            self.hide_colored_circles = v;
+        }
+        if let Some(v) = map.get("showSearchHint").and_then(|s| Self::parse_bool_flexible(s)) {
+            self.show_search_hint = v;
         }
         if let Some(v) = map
             .get("appearanceStyle")
@@ -898,6 +919,56 @@ impl PreferencesState {
             self.appearance_theme = v;
         }
         if let Some(v) = map
+            .get("showOnScreen")
+            .and_then(|s| s.parse::<usize>().ok())
+            .and_then(ShowOnScreenPreference::from_index)
+        {
+            self.show_on_screen = v;
+        }
+        if let Some(v) = map
+            .get("titleTruncation")
+            .and_then(|s| s.parse::<usize>().ok())
+            .and_then(TitleTruncationPreference::from_index)
+        {
+            self.title_truncation = v;
+        }
+        if let Some(v) = map
+            .get("showTitles")
+            .and_then(|s| s.parse::<usize>().ok())
+            .and_then(ShowTitlesPreference::from_index)
+        {
+            self.show_titles = v;
+        }
+        if let Some(v) = map.get("fadeOutAnimation").and_then(|s| Self::parse_bool_flexible(s)) {
+            self.fade_out_animation = v;
+        }
+        if let Some(v) = map
+            .get("previewFadeInAnimation")
+            .and_then(|s| Self::parse_bool_flexible(s))
+        {
+            self.preview_fade_in_animation = v;
+        }
+        if let Some(v) = map.get("startAtLogin").and_then(|s| Self::parse_bool_flexible(s)) {
+            self.start_at_login = v;
+        }
+        if let Some(v) = map
+            .get("menubarIcon")
+            .and_then(|s| s.parse::<usize>().ok())
+            .and_then(MenubarIconPreference::from_index)
+        {
+            self.menubar_icon = v;
+        }
+        if let Some(v) = map.get("menubarIconShown").and_then(|s| Self::parse_bool_flexible(s)) {
+            self.menubar_icon_shown = v;
+        }
+        if let Some(v) = map
+            .get("language")
+            .and_then(|s| s.parse::<usize>().ok())
+            .and_then(LanguagePreference::from_index)
+        {
+            self.language = v;
+        }
+        if let Some(v) = map
             .get("windowDisplayDelay")
             .and_then(|s| s.parse::<u64>().ok())
         {
@@ -908,6 +979,174 @@ impl PreferencesState {
             .and_then(|s| serde_json::from_str::<Vec<ExceptionEntry>>(s).ok())
         {
             self.exceptions = v;
+        }
+        if let Some(v) = map
+            .get("updatePolicy")
+            .and_then(|s| s.parse::<usize>().ok())
+            .and_then(UpdatePolicyPreference::from_index)
+        {
+            self.update_policy = v;
+        }
+        if let Some(v) = map.get("hideThumbnails").and_then(|s| Self::parse_bool_flexible(s)) {
+            self.hide_thumbnails = v;
+        }
+        if let Some(v) = map
+            .get("hideSpaceNumberLabels")
+            .and_then(|s| Self::parse_bool_flexible(s))
+        {
+            self.hide_space_number_labels = v;
+        }
+        if let Some(v) = map.get("hideStatusIcons").and_then(|s| Self::parse_bool_flexible(s)) {
+            self.hide_status_icons = v;
+        }
+        if let Some(v) = map
+            .get("previewFocusedWindow")
+            .or_else(|| map.get("previewSelectedWindow"))
+            .and_then(|s| Self::parse_bool_flexible(s))
+        {
+            self.preview_selected_window = v;
+        }
+        if let Some(v) = map
+            .get("captureWindowsInBackground")
+            .and_then(|s| Self::parse_bool_flexible(s))
+        {
+            self.capture_windows_in_background = v;
+        }
+        if let Some(v) = map
+            .get("screenRecordingPermissionSkipped")
+            .and_then(|s| Self::parse_bool_flexible(s))
+        {
+            self.screen_recording_permission_skipped = v;
+        }
+        if let Some(v) = map
+            .get("settingsWindowShownOnFirstLaunch")
+            .and_then(|s| Self::parse_bool_flexible(s))
+        {
+            self.settings_window_shown_on_first_launch = v;
+        }
+
+        for idx in 0..self.slots.len().min(NUM_SHORTCUT_SLOTS) {
+            let slot = &mut self.slots[idx];
+            if let Some(v) = map
+                .get(&Self::index_to_name("appsToShow", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(AppsToShowPreference::from_index)
+            {
+                slot.apps_to_show = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("spacesToShow", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(SpacesToShowPreference::from_index)
+            {
+                slot.spaces_to_show = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("screensToShow", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(ScreensToShowPreference::from_index)
+            {
+                slot.screens_to_show = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("showMinimizedWindows", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(ShowHowPreference::from_index)
+            {
+                slot.show_minimized_windows = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("showHiddenWindows", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(ShowHowPreference::from_index)
+            {
+                slot.show_hidden_windows = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("showFullscreenWindows", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(ShowHowPreference::from_index)
+            {
+                slot.show_fullscreen_windows = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("showWindowlessApps", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(ShowHowPreference::from_index)
+            {
+                slot.show_windowless_apps = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("windowOrder", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(WindowOrderPreference::from_index)
+            {
+                slot.window_order = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("shortcutStyle", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(ShortcutStylePreference::from_index)
+            {
+                slot.shortcut_style = v;
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("showAppsOrWindows", idx))
+                .or_else(|| map.get(&Self::index_to_name("groupApps", idx)))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(GroupAppsPreference::from_index)
+            {
+                slot.group_apps = v;
+            }
+            if let Some(s) = map
+                .get(&Self::index_to_name("showTabsAsWindows", idx))
+                .or_else(|| map.get(&Self::index_to_name("groupTabs", idx)))
+            {
+                if let Some(v) = s.parse::<usize>().ok().and_then(GroupTabsPreference::from_index) {
+                    slot.group_tabs = v;
+                } else if let Some(b) = Self::parse_bool_flexible(s) {
+                    slot.group_tabs = if b {
+                        GroupTabsPreference::SeparateWindows
+                    } else {
+                        GroupTabsPreference::SingleWindow
+                    };
+                }
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("appearanceStyleOverride", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(AppearanceStylePreference::from_index)
+            {
+                slot.appearance_style_override = Some(v);
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("appearanceSizeOverride", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(AppearanceSizePreference::from_index)
+            {
+                slot.appearance_size_override = Some(v);
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("appearanceThemeOverride", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(AppearanceThemePreference::from_index)
+            {
+                slot.appearance_theme_override = Some(v);
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("shortcutStyleOverride", idx))
+                .and_then(|s| s.parse::<usize>().ok())
+                .and_then(ShortcutStylePreference::from_index)
+            {
+                slot.shortcut_style_override = Some(v);
+            }
+            if let Some(v) = map
+                .get(&Self::index_to_name("previewFocusedWindowOverride", idx))
+                .or_else(|| map.get(&Self::index_to_name("previewSelectedWindowOverride", idx)))
+                .and_then(|s| Self::parse_bool_flexible(s))
+            {
+                slot.preview_focused_window_override = Some(v);
+            }
         }
     }
 }
@@ -1043,5 +1282,53 @@ mod tests {
         assert!(ExceptionMatcher::hides_window(&wl, &finder, &exceptions, false));
         assert!(!ExceptionMatcher::hides_window(&wl, &finder, &exceptions, true));
         assert!(!ExceptionMatcher::hides_window(&win, &finder, &exceptions, false));
+    }
+
+    #[test]
+    fn upstream_string_map_applies_all_global_and_slot_preferences() {
+        let mut prefs = PreferencesState::default();
+        let mut map = HashMap::new();
+        map.insert("appsToShow".to_string(), "1".to_string());
+        map.insert("appsToShow2".to_string(), "2".to_string());
+        map.insert("windowOrder".to_string(), "1".to_string());
+        map.insert("fadeOutAnimation".to_string(), "1".to_string());
+        map.insert("previewFocusedWindow".to_string(), "true".to_string());
+        map.insert("previewFocusedWindowOverride2".to_string(), "0".to_string());
+        map.insert("showAppsOrWindows".to_string(), "0".to_string());
+        map.insert("showTabsAsWindows".to_string(), "true".to_string());
+        map.insert("screensToShow".to_string(), "1".to_string());
+        map.insert("showWindowlessApps".to_string(), "1".to_string());
+        map.insert("appearanceSize".to_string(), "3".to_string());
+        map.insert("appearanceSizeOverride".to_string(), "0".to_string());
+        map.insert("shortcutStyle".to_string(), "1".to_string());
+        map.insert("shortcutStyleOverride2".to_string(), "2".to_string());
+        map.insert("language".to_string(), "3".to_string());
+        map.insert("menubarIcon".to_string(), "2".to_string());
+        map.insert("menubarIconShown".to_string(), "0".to_string());
+        map.insert("trackpadHapticFeedbackEnabled".to_string(), "0".to_string());
+        map.insert("captureWindowsInBackground".to_string(), "0".to_string());
+
+        prefs.apply_upstream_string_map(&map);
+
+        assert_eq!(prefs.slot(0).apps_to_show, AppsToShowPreference::Active);
+        assert_eq!(prefs.slot(1).apps_to_show, AppsToShowPreference::NonActive);
+        assert_eq!(prefs.slot(0).window_order, WindowOrderPreference::RecentlyCreated);
+        assert!(prefs.fade_out_animation);
+        assert!(prefs.preview_selected_window);
+        assert!(prefs.effective_preview_selected_window(0));
+        assert!(!prefs.effective_preview_selected_window(1));
+        assert!(prefs.shows_one_window_per_app(0));
+        assert_eq!(prefs.slot(0).group_tabs, GroupTabsPreference::SeparateWindows);
+        assert_eq!(prefs.slot(0).screens_to_show, ScreensToShowPreference::ShowingAltTab);
+        assert_eq!(prefs.slot(0).show_windowless_apps, ShowHowPreference::Hide);
+        assert_eq!(prefs.appearance_size, AppearanceSizePreference::Auto);
+        assert_eq!(prefs.effective_appearance_size(0), AppearanceSizePreference::Small);
+        assert_eq!(prefs.effective_shortcut_style(0), ShortcutStylePreference::DoNothingOnRelease);
+        assert_eq!(prefs.effective_shortcut_style(1), ShortcutStylePreference::SearchOnRelease);
+        assert_eq!(prefs.language, LanguagePreference::English);
+        assert_eq!(prefs.menubar_icon, MenubarIconPreference::Colored);
+        assert!(!prefs.menubar_icon_shown);
+        assert!(!prefs.trackpad_haptic_feedback_enabled);
+        assert!(!prefs.capture_windows_in_background);
     }
 }
