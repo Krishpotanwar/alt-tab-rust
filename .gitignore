@@ -20,3 +20,9 @@ codesign.p12
 /config/local.xcconfig
 /scripts/l10n/missing-translations.json
 /ai/output/
+
+# Rust build artifacts & distribution bundles
+/target/
+/dist/
+Cargo.lock.bak
+

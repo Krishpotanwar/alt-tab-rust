@@ -1,0 +1,19 @@
+[package]
+name = "alttab-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "AltTab"
+path = "src/main.rs"
+
+[dependencies]
+alttab-core.workspace = true
+alttab-macos.workspace = true
+alttab-ui.workspace = true
+objc2.workspace = true
+objc2-foundation.workspace = true
+objc2-app-kit.workspace = true
+libc.workspace = true
+tracing.workspace = true
