@@ -607,7 +607,7 @@ impl SwitcherController {
                 physical_width_mm: Some(311.0),
                 is_horizontal: true,
             });
-        let spec = AppearanceModel::compute(
+        let mut spec = AppearanceModel::compute(
             style,
             size_pref,
             theme_pref,
@@ -616,6 +616,7 @@ impl SwitcherController {
             is_macos_26_or_newer(),
             LiquidGlass::can_use_private_look(),
         );
+        spec.hide_thumbnails |= prefs.hide_thumbnails;
 
         let kind = LiquidGlass::required_kind(style);
         self.ensure_backdrop_kind(kind, &spec);
